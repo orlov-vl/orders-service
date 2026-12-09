@@ -16,17 +16,17 @@ func ParsePrice(s string) (int64, error) {
 		return 0, fmt.Errorf("некорректный формат цены: %s", s)
 	}
 
-	partFirst, err := strconv.Atoi(parts[0])
+	partDollar, err := strconv.Atoi(parts[0])
 	if err != nil {
 		return 0, fmt.Errorf("некорректный формат цены: %s", err)
 	}
-	if partFirst > math.MaxInt64/100 {
+	if partDollar > math.MaxInt64/100 {
 		return 0, fmt.Errorf("слишком большое число: %s", s)
 	}
 
 	if len(parts) == 2 {
 		l := len((parts[1]))
-		partSecond, err := strconv.Atoi(parts[1])
+		partCent, err := strconv.Atoi(parts[1])
 		if err != nil {
 			return 0, fmt.Errorf("некорректный формат цены: %s", err)
 		}
@@ -34,13 +34,13 @@ func ParsePrice(s string) (int64, error) {
 			return 0, fmt.Errorf("после точки должно быть две цифры, а не %d", l)
 		}
 		if l == 1 {
-			partSecond = partSecond * 10
+			partCent = partCent * 10
 		}
-		if partFirst*100 > math.MaxInt64-partSecond {
+		if partDollar*100 > math.MaxInt64-partCent {
 			return 0, fmt.Errorf("слишком большое число: %s", s)
 		}
-		return int64(partFirst*100 + partSecond), nil
+		return int64(partDollar*100 + partCent), nil
 	}
 
-	return int64(partFirst * 100), nil
+	return int64(partDollar * 100), nil
 }

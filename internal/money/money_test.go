@@ -20,7 +20,7 @@ func TestParsePrice(t *testing.T) {
 		{name: "ноль", input: "0", want: 0, wantErr: false},
 		{name: "ноль вначале", input: "07", want: 700, wantErr: false},
 		{name: "максимально возможная цена (граница int64)", input: "92233720368547758.07", want: 9223372036854775807, wantErr: false},
-		
+
 		{name: "переполнение на 1 копейку при сложении", input: "92233720368547758.08", want: 0, wantErr: true},
 		{name: "переполнение рублей при умножении на 100", input: "92233720368547759", want: 0, wantErr: true},
 		{name: "огромное число (переполнение самого Atoi)", input: "99999999999999999999999", want: 0, wantErr: true},
