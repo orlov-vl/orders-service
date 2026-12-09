@@ -18,6 +18,7 @@ func TestParsePrice(t *testing.T) {
 		{name: "ведущий ноль в копейках", input: "12.05", want: 1205, wantErr: false},
 		{name: "ноль рублей и копейки", input: "0.99", want: 99, wantErr: false},
 		{name: "ноль", input: "0", want: 0, wantErr: false},
+		{name: "ноль вначале", input: "07", want: 700, wantErr: false},
 
 		{name: "отрицательная цена", input: "-12.5", want: 0, wantErr: true},
 		{name: "пустая строка", input: "", want: 0, wantErr: true},
